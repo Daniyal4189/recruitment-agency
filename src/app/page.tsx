@@ -5,7 +5,6 @@ import {
   Services,
   Tags,
   Info,
-  asset,
 } from "@/components/sections/Company";
 import { SectionHeading, Block } from "@/components/ui/SectionHeading";
 import { chat, wa, phone } from "@/components/layout/Header";
@@ -167,7 +166,7 @@ export default async function Home() {
               <Link className="card" key={r.id} href={"/blog/" + r.slug}>
                 <div className="relative aspect-video rounded-xl overflow-hidden mb-4">
                   <Photo
-                    src={r.cover_image ? asset(r.cover_image) : ""}
+                    src={r.cover_image || ""}
                     alt={r.title}
                   />
                 </div>

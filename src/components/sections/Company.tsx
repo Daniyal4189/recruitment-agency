@@ -1,5 +1,4 @@
 import { siteConfig as s } from "@/config/site";
-import { existsSync } from "node:fs";
 import { Card, Chip } from "../ui/Elements";
 import { wa } from "../layout/Header";
 import { guides } from "@/data/recruitment";
@@ -7,7 +6,6 @@ import { Check, type LucideIcon } from "lucide-react";
 import Gallery from "../ui/Gallery";
 import Photo from "../ui/Photo";
 import { Block, SectionHeading } from "../ui/SectionHeading";
-export const asset = (src: string) => (existsSync("public" + src) ? src : "");
 export function Tags({ list }: { list: readonly string[] }) {
   return (
     <div className="flex flex-wrap gap-3">
@@ -104,7 +102,7 @@ export function Leadership() {
               key={l.name}
             >
               <div className="relative w-32 aspect-[4/5] self-start shrink-0 rounded-xl overflow-hidden">
-                <Photo src={asset(l.photo)} alt={l.name} />
+                <Photo src={l.photo} alt={l.name} />
               </div>
               <div>
                 <h3>{l.name}</h3>
@@ -193,7 +191,7 @@ export function Services() {
           {s.industries.map((x) => (
             <Card key={x.title} className="media-card">
               <div className="relative aspect-[4/3]">
-                <Photo src={asset(x.image)} alt={x.title} />
+                <Photo src={x.image} alt={x.title} />
               </div>
               <div className="caption">
                 <span className="kicker">In-demand role</span>
@@ -220,7 +218,7 @@ export function Services() {
             return (
               <Card key={slug} className="market" href={"/recruitment/" + slug}>
                 <div className="relative mb-5 aspect-[4/3] overflow-hidden rounded-[18px] shadow-md">
-                  <Photo src={asset(flag)} alt={"Flag of " + country} />
+                  <Photo src={flag} alt={"Flag of " + country} />
                 </div>
                 <h3>{country}</h3>
                 <p>{guide.intro}</p>
@@ -293,14 +291,14 @@ export function Training({
           <div>
             <div className="relative w-44 h-24 mb-5 rounded-xl overflow-hidden">
               <Photo
-                src={asset(s.trainingLogo)}
+                src={s.trainingLogo}
                 alt={s.tradeCenter.name}
                 contain
               />
             </div>
             <p>{s.training}</p>
           </div>
-          <Gallery photos={s.gallery.map(asset)} label="Trade training" />
+          <Gallery photos={s.gallery} label="Trade training" />
         </div>
       </Block>
       {includeCredentials && <Credentials />}

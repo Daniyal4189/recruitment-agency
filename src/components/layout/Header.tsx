@@ -1,8 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { existsSync } from "node:fs";
 import {
-  Globe,
   MessageCircle,
   Mail,
   ShieldCheck,
@@ -32,17 +30,13 @@ export const chat =
 function Logo() {
   return (
     <Link className="flex gap-3 items-center" href="/">
-      {existsSync("public/assets/logos/logo-main.jpg") ? (
-        <Image
-          src="/assets/logos/logo-main.jpg"
-          width={60}
-          height={60}
-          alt={s.name}
-          className="rounded-full shadow-xl size-12 sm:size-[60px]"
-        />
-      ) : (
-        <Globe size={42} strokeWidth={1.5} />
-      )}
+      <Image
+        src="/assets/logos/logo-main.jpg"
+        width={60}
+        height={60}
+        alt={s.name}
+        className="rounded-full shadow-xl size-12 sm:size-[60px]"
+      />
       <span>
         <strong className="block text-lg sm:text-xl">{s.name}</strong>
         <span className="text-[9px] sm:text-[11px] uppercase font-black tracking-[.13em]">
