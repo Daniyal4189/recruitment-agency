@@ -212,13 +212,21 @@ header .btn {
   padding-inline: 16px;
 }
 header .btn,
-main:has(#contact) :is(.btn:not(.outlineBtn), form button) {
+main:has(#contact) .btn:not(.outlineBtn) {
   background: var(--button-fill);
 }
 header .btn:hover,
-main:has(#contact) :is(.btn, form button):hover {
+main:has(#contact) .btn:hover {
   background: var(--color-brand-700);
   color: white;
+}
+#contact-form button {
+  background-color: var(--color-brand-700);
+  background-image: var(--button-fill);
+  transition: filter 150ms ease;
+}
+#contact-form button:hover {
+  filter: brightness(0.9);
 }
 .whatsapp-float {
   position: fixed;
