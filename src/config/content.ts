@@ -38,7 +38,7 @@ export const content = {
     "Training Center": "/training-center",
     Vacancies: "/jobs",
     Blog: "/blog",
-    Contact: "/#contact",
+    Contact: "/#contact-form",
   },
   company: {
     name: "Al Baig Enterprises",

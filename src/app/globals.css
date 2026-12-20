@@ -218,6 +218,7 @@ main:has(#contact) :is(.btn:not(.outlineBtn), form button) {
 header .btn:hover,
 main:has(#contact) :is(.btn, form button):hover {
   background: var(--color-brand-700);
+  color: white;
 }
 .whatsapp-float {
   position: fixed;
@@ -300,12 +301,7 @@ main:has(#contact) :is(.btn, form button):hover {
   overflow-wrap: normal;
   text-wrap: balance;
 }
-.hero-frame .tag {
-  padding-inline: 0.5rem;
-  white-space: nowrap;
-}
 .hero-frame {
-  padding: clamp(10px, 1.4vw, 18px);
   background: #ffffffcc;
   border: 1px solid var(--soft-border);
   border-radius: 38px;
@@ -328,24 +324,45 @@ main:has(#contact) .card,
 #about .section-heading {
   margin: 0;
 }
+#about .card {
+  container-type: inline-size;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid #ebedef;
+  border-radius: 30px;
+  box-shadow: 0 18px 50px rgb(22 34 53 / 6%);
+}
 .fact,
 .number-tile {
   border-radius: 18px;
+  font-weight: 900;
+}
+.number-tile {
   background: linear-gradient(
     125deg,
     var(--color-brand-50),
     var(--soft-border)
   );
-  font-weight: 900;
 }
 .fact {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: linear-gradient(125deg, #f9f3e7, #edf0f1);
   padding: 16px;
   color: var(--color-brand-600);
-  letter-spacing: -0.025em;
+  font-size: clamp(14px, 3.3cqw, 16px);
+  line-height: 1.65;
+  letter-spacing: normal;
+}
+@container (width < 400px) {
+  .fact {
+    font-size: 16px;
+  }
 }
 .fact .kicker {
   color: var(--color-wine);
-  margin-bottom: 4px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  margin-bottom: 0;
 }
 .cards {
   gap: 22px;
@@ -406,12 +423,15 @@ main:has(#contact) .card,
   color: var(--color-brand-100);
 }
 #markets .market {
+  display: flex;
+  flex-direction: column;
   background: #ffffff12;
   border-color: #ffffff2b;
-  padding: 26px;
+  padding: clamp(18px, 2vw, 26px);
 }
 #markets .market p {
-  margin-bottom: 20px;
+  flex-grow: 1;
+  margin: 8px 0 20px;
 }
 .market .tag {
   color: white;
@@ -486,9 +506,4 @@ footer .section-heading :is(p, h2, .eyebrow) {
 }
 #about .section-heading p {
   letter-spacing: -0.025em;
-}
-@media (max-width: 63.99rem) {
-  body:has(#contact form:focus-within) .whatsapp-float {
-    visibility: hidden;
-  }
 }

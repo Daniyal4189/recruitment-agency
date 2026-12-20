@@ -43,17 +43,17 @@ export function About({ compact = false }: { compact?: boolean }) {
     <>
       <section id="about">
         <div className="wrap">
-          <div className="grid gap-10 lg:grid-cols-[.86fr_1fr]">
+          <div className="grid gap-10 lg:grid-cols-[.84fr_1fr] lg:gap-[50px]">
             <SectionHeading
               eyebrow={"About " + s.name}
               title={`A licensed overseas employment promoter serving employers since ${s.established}.`}
               subtitle={s.history}
             />
-            <Card>
-              <p className="text-muted">{s.intro}</p>
+            <Card className="min-w-0 self-start lg:min-h-[437px]">
+              <p className="text-muted leading-[1.65] mb-5">{s.intro}</p>
               <div className="grid sm:grid-cols-2 gap-3.5">
                 {[
-                  ["WhatsApp", s.whatsapp[0], wa(s.whatsapp[0])],
+                  ["Official mobile", s.whatsapp[0], wa(s.whatsapp[0])],
                   ["Email", s.email, "mailto:" + s.email],
                   ["Licence", s.licence, ""],
                   [
@@ -81,12 +81,7 @@ export function About({ compact = false }: { compact?: boolean }) {
 export function Leadership() {
   return (
     <>
-      <Block
-        eyebrow={s.labels.mission}
-        title={s.mission.split(". ")[0] + "."}
-        subtitle={s.mission.slice(s.mission.indexOf(". ") + 2)}
-      >
-        <h3 className="mt-10 mb-6 text-2xl">Why choose us</h3>
+      <Block eyebrow={s.name} title="Why choose us">
         <div className="grid md:grid-cols-2 gap-5 mb-7">
           {s.why.map((x) => (
             <div className="flex gap-3" key={x}>
@@ -181,7 +176,7 @@ export function Services() {
       >
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {s.regions.map((x) => (
-            <Card key={x} href="/#contact" className="destination">
+            <Card key={x} href="/#contact-form" className="destination">
               <span className="kicker">Recruitment destination</span>
               <h3>{x}</h3>
               <p>Manpower recruitment from Pakistan</p>
@@ -224,7 +219,7 @@ export function Services() {
             const country = guide.title.replace("Recruitment for ", "");
             return (
               <Card key={slug} className="market" href={"/recruitment/" + slug}>
-                <div className="relative aspect-[4/3]">
+                <div className="relative mb-5 aspect-[4/3] overflow-hidden rounded-[18px] shadow-md">
                   <Photo src={asset(flag)} alt={"Flag of " + country} />
                 </div>
                 <h3>{country}</h3>
@@ -243,34 +238,40 @@ export function Credentials() {
     <Block
       id="credentials"
       eyebrow="Trust Documents"
-      title={s.legalName + " · " + s.licence}
+      title="Unveiling Excellence"
     >
-      <div className="cards">
-        <Card className="media-card">
-          <div className="document-face">
-            <strong>{s.name}</strong>
-            <a href={wa(s.whatsapp[0])}>{s.whatsapp[0]}</a>
-            <a href={"mailto:" + s.email}>{s.email}</a>
-            <span>{s.office}</span>
-          </div>
-          <h3 className="caption">Contact</h3>
-        </Card>
-        <Card className="media-card">
-          <div className="document-face">
-            <strong>{s.licence}</strong>
-            <span>Licence holder · {s.licenseHolder}</span>
-            <span>Issued on {s.licenseIssuedOn}</span>
-            <span>Valid from {s.validity}</span>
-          </div>
-          <h3 className="caption">{s.labels.credentials}</h3>
-        </Card>
-        <Card className="media-card">
-          <Gallery
-            photos={[asset("/assets/licence/oep-licence-2025-2027.jpg")]}
-            label="OEP licence"
+      <div className="grid gap-5 md:grid-cols-3">
+        <a
+          href="/assets/licence/oep-renewal-2022-2024.jpg"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="card relative block aspect-video overflow-hidden p-0 md:p-0"
+        >
+          <Photo
+            src="/assets/licence/oep-renewal-2022-2024.jpg"
+            alt="Al Baig Enterprises OEP licence renewal, 2022–2024"
+            contain
           />
-          <h3 className="caption">{s.labels.licence}</h3>
-        </Card>
+          <span className="absolute bottom-3 left-3 rounded-full bg-wine px-3 py-1 text-xs font-semibold text-white">
+            2022–2024 renewal
+          </span>
+        </a>
+        {[12, 13].map((page) => {
+          const src = `/assets/licence/unveiling-excellence-${page}.jpg`;
+          return (
+            <a
+              key={page}
+              href={src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card block overflow-hidden p-0 md:p-0"
+            >
+              <div className="relative aspect-video">
+                <Photo src={src} alt={`Unveiling Excellence, company profile page ${page}`} contain />
+              </div>
+            </a>
+          );
+        })}
       </div>
     </Block>
   );

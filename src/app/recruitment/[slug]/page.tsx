@@ -28,7 +28,7 @@ export default async function Page(props: Props) {
             </article>
           ))}
         </div>
-        <Link className="btn" href="/#contact">
+        <Link className="btn" href="/#contact-form">
           Discuss your requirements
         </Link>
       </div>

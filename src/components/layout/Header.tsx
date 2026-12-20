@@ -16,10 +16,10 @@ const links = {
   About: "/#about",
   Services: "/#services",
   Countries: "/#countries",
-  "Training Center": "/#training",
+  "Training Center": "/training-center",
   Vacancies: "/jobs",
   Blog: "/blog",
-  Contact: "/#contact",
+  Contact: "/#contact-form",
 };
 export const wa = (n: string) => "https://wa.me/" + n.replace(/\D/g, "");
 export const phone = (n: string) => "tel:" + n.replaceAll(" ", "");
@@ -91,9 +91,6 @@ export default function Header() {
         <Link className="training-link" href={links["Training Center"]}>
           Training
         </Link>
-        <Link className="btn" href="/#contact">
-          {s.labels.recruit}
-        </Link>
       </Navigation>
       <a className="whatsapp-float" href={chat} aria-label="Chat on WhatsApp">
         <span>
@@ -139,7 +136,7 @@ export function Footer() {
           <div>
             <h3>Regions</h3>
             {s.regions.map((x) => (
-              <Link className="block py-1" key={x} href="/#contact">
+              <Link className="block py-1" key={x} href="/#contact-form">
                 {x}
               </Link>
             ))}

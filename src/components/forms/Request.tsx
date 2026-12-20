@@ -13,7 +13,7 @@ export default function Request({ job }: { job?: string }) {
   return (
     <form
       noValidate={!job}
-      className="card grid gap-5"
+      className={job ? "card grid gap-5" : "grid gap-4 p-5 sm:p-7"}
       onSubmit={handleSubmit(async (_, event) => {
         set("");
         const form = event!.target as HTMLFormElement;
