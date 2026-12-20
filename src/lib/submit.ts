@@ -1,3 +1,4 @@
+import { content } from "../config/content";
 import { z } from "zod";
 import { db, configured } from "./supabase/server";
 const phone = z
@@ -41,7 +42,7 @@ export async function submit(req: Request, apply = false) {
   );
   if (!result.success)
     return fail("Check your name, contact details and message.");
-  if (!configured) return fail("Submissions are currently unavailable.", 503);
+  if (apply && !configured) return fail("Submissions are currently unavailable.", 503);
   const { website, ...values } = result.data;
   if (website) return fail("Invalid submission.");
   if ("job_id" in values) {
@@ -84,13 +85,56 @@ export async function submit(req: Request, apply = false) {
       await bucket.remove([cv_path]);
       return fail("Application could not be saved.", 502);
     }
-  } else if (
-    (
-      await db()
-        .from("contact_messages")
-        .insert({ ...values, company: values.company || null })
-    ).error
-  )
-    return fail("Request could not be saved.", 502);
+  } else {
+    const key = process.env.RESEND_API_KEY?.trim();
+    if (!configured && !key)
+      return fail("Submissions are currently unavailable.", 503);
+
+    let saved = false;
+    if (configured) {
+      try {
+        const { error } = await db()
+          .from("contact_messages")
+          .insert({ ...values, company: values.company || null });
+        saved = !error;
+      } catch {
+        // Email can still deliver the enquiry during a database outage.
+      }
+      if (!saved) console.error("Contact message storage failed");
+    }
+
+    if (key) {
+      try {
+        const response = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${key}`,
+            "Content-Type": "application/json",
+          },
+          signal: AbortSignal.timeout(10000),
+          body: JSON.stringify({
+            from: process.env.RESEND_FROM_EMAIL || "Al Baig Enterprises <contact@albaig.net>",
+            to: [process.env.CONTACT_TO_EMAIL || content.company.email],
+            reply_to: values.email_or_phone.includes("@")
+              ? values.email_or_phone
+              : undefined,
+            subject: "New website contact enquiry",
+            text: [
+              `Name: ${values.full_name}`,
+              `Contact: ${values.email_or_phone}`,
+              `Company: ${values.company || "Not provided"}`,
+              "",
+              values.message,
+            ].join("\n"),
+          }),
+        });
+        if (response.ok) return Response.json({ ok: true });
+        console.error("Resend rejected contact email", response.status);
+      } catch {
+        console.error("Resend contact email request failed");
+      }
+    }
+    if (!saved) return fail("Could not submit your request. Please try again.", 502);
+  }
   return Response.json({ ok: true });
 }

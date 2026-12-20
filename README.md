@@ -41,3 +41,14 @@ Open http://localhost:3000 and /admin. With no credentials public lists are empt
 Import the repository into Vercel with the Next.js preset and project root unchanged. Configure all five variables for each environment and redeploy. Set the production origin in Supabase Auth. Verify the contact inbox, a test vacancy and application, private CV download, exports, publication status and logout before launch. Check the hosting request body limit with a 5 MiB multipart upload. Use a host supporting that payload or implement signed direct uploads if necessary.
 
 The in-memory limiter is per process. Configure upstream abuse controls for production and monitor direct anonymous inserts, which can bypass HTTP form checks. Trust forwarded IP headers only behind a proxy that overwrites them. Treat uploaded files as untrusted and scan before opening. Set retention and access rules for applicant data.
+
+## Contact email
+
+Set `RESEND_API_KEY` on the server and verify the sender domain in Resend.
+The sender defaults to `contact@albaig.net` and the recipient defaults to the
+company email. Override these with `RESEND_FROM_EMAIL` and `CONTACT_TO_EMAIL`.
+Redeploy after changing Vercel variables.
+
+Contact enquiries use both email and Supabase when configured. Either can
+accept a submission independently. Email-only enquiries will not appear in
+the admin dashboard. Job applications still require Supabase.
